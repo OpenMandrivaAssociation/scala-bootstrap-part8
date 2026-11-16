@@ -1,7 +1,7 @@
 Name:		scala-bootstrap-part8
 Version:	1
 Release:	1
-Summary:	Eighth checkpoint of the Scala 2.10.7 bootstrap climb
+Summary:	Second half of the eighth Scala 2.10.7 bootstrap checkpoint
 Group:		Development/Java
 License:	Apache-2.0
 URL:		https://github.com/vxtls/scala
@@ -9,7 +9,7 @@ Source0:	scala-bootstrap-2.10.7.tar.gz
 Patch0:		scala-bootstrap-part8-stop.patch
 
 BuildArch:	noarch
-BuildRequires:	scala-bootstrap-part7 = 1
+BuildRequires:	scala-bootstrap-part8a = 1
 BuildRequires:	java-1.8.0-openjdk-devel
 BuildRequires:	clang
 BuildRequires:	git-core
@@ -20,8 +20,8 @@ BuildRequires:	patch
 
 %description
 Checkpoint of the vxtls Scala bootstrap climb from
-v2.10.0-M4+035224a+b51f067 through v2.10.0-RC1+b2864f8.
-It resumes from the scala-bootstrap-part7 seed.
+v2.10.0-M6+e5765db through v2.10.0-RC1+b2864f8.
+It resumes from the scala-bootstrap-part8a seed.
 This package does not provide the Scala 2.10.7 compiler.
 
 %prep
@@ -49,8 +49,8 @@ test "$(grep -c group4_uses_source_fjbg scripts/pack-seed.sh)" = 2
 set -eo pipefail
 export JAVA_HOME=$(ls -d %{_jvmdir}/java-1.8.0-openjdk-* | head -n 1)
 export PATH="$JAVA_HOME/bin:/usr/bin:/bin"
-export SCALA_BOOT_SEED=%{_datadir}/scala-bootstrap-part7/seed
-export SCALA_BOOT_FROM=v2.10.0-M4+035224a+b51f067-bootstrap
+export SCALA_BOOT_SEED=%{_datadir}/scala-bootstrap-part8a/seed
+export SCALA_BOOT_FROM=v2.10.0-M6+e5765db-bootstrap
 export SCALA_BOOT_UNTIL=v2.10.0-RC1+b2864f8-bootstrap
 bash ./compile.sh
 
